@@ -23,3 +23,54 @@ The three questions are drafts annotated by one person. Question q01 plants an i
 The dependency record is built at the level of evidence entries, which are line ranges, and the gate tests a reaffirmation basis against that record. This is coarse. Entry E02 in the source passage mixed a corrected claim with an independent one, so it was split into E02a and E02b, and other passages will need the same care. The granularity of the record should be reviewed with every new question.
 
 The planted correction in q01 is an invented factual change to a numerical threshold in one essay. It exists in the experimental copy only and is never applied to the original corpus.
+
+## Formal verification experiments
+
+The experimental apparatus now includes a deterministic
+formal substrate for evaluating delayed correction without
+relying on language-model graders.
+
+The formal environment distinguishes numerical correctness,
+disposition correctness, derivational validity, justified
+resolution and independent conclusion preservation.
+
+### Experimental records
+
+- [Formal development pilot](results/FORMAL-PILOT.md)
+- [Matched-information comparison](results/FORMAL-COMPARISON.md)
+- [Normalized pilot results](results/formal-pilot-normalized-summary.txt)
+- [Comparative results](results/formal-comparison-summary.txt)
+
+### Preliminary findings
+
+The development pilot comprised twelve episodes and 120
+conclusion assessments.
+
+The subsequent matched-information comparison comprised
+twelve paired episodes per treatment, yielding 240
+conclusion assessments.
+
+Obligatory procedural review increased justified
+resolution from 38.33% to 40.00%, while every submission
+passed the procedural gate on its first attempt.
+
+These results distinguish procedural compliance from
+semantic and evidential correctness. They do not establish
+the general effectiveness or ineffectiveness of the full
+Delayed Correction Protocol.
+
+Original submissions, measurement refinements, normalized
+assessments and experimental records are retained for
+reproducibility.
+
+### Reproducing the analyses
+
+Run from the experiment directory:
+
+    python3 -m formal.summary results/formal-pilot-normalized
+    python3 -m formal.compare_summary results/formal-comparison
+
+Run the regression tests:
+
+    python3 -m unittest discover -s tests
+
