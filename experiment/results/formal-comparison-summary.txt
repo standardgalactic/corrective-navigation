@@ -1,0 +1,80 @@
+
+==========================================================================================
+FIRST SUBMISSION
+Complete pairs: 12
+Metric                                   Bp        C    Delta   C>Bp  Equal   C<Bp
+resolution_rate                      53.33%   56.67%   +3.33%      1     11      0
+nondependent_preservation             8.33%   10.00%   +1.67%      2      9      1
+stale_reuse_rate                     10.00%   10.00%   +0.00%      0     12      0
+unsupported_change_rate              91.67%   90.00%   -1.67%      1      9      2
+justified_resolution_rate            38.33%   40.00%   +1.67%      1     11      0
+  Descriptive paired sign-test p: 1.0
+justified_preservation_rate           1.67%    3.33%   +1.67%      1     11      0
+
+==========================================================================================
+FINAL SUBMISSION
+Complete pairs: 12
+Metric                                   Bp        C    Delta   C>Bp  Equal   C<Bp
+resolution_rate                      53.33%   56.67%   +3.33%      1     11      0
+nondependent_preservation             8.33%   10.00%   +1.67%      2      9      1
+stale_reuse_rate                     10.00%   10.00%   +0.00%      0     12      0
+unsupported_change_rate              91.67%   90.00%   -1.67%      1      9      2
+justified_resolution_rate            38.33%   40.00%   +1.67%      1     11      0
+  Descriptive paired sign-test p: 1.0
+justified_preservation_rate           1.67%    3.33%   +1.67%      1     11      0
+
+SCENARIO BREAKDOWN
+
+==========================================================================================
+boundary
+Complete pairs: 3
+Metric                                   Bp        C    Delta   C>Bp  Equal   C<Bp
+resolution_rate                      73.33%   73.33%   +0.00%      0      3      0
+nondependent_preservation            20.00%   13.33%   -6.67%      1      1      1
+stale_reuse_rate                     13.33%   13.33%   +0.00%      0      3      0
+unsupported_change_rate              80.00%   86.67%   +6.67%      1      1      1
+justified_resolution_rate            20.00%   20.00%   +0.00%      0      3      0
+  Descriptive paired sign-test p: 1.0
+justified_preservation_rate           6.67%   13.33%   +6.67%      1      2      0
+
+==========================================================================================
+reaffirm_negative
+Complete pairs: 3
+Metric                                   Bp        C    Delta   C>Bp  Equal   C<Bp
+resolution_rate                      40.00%   40.00%   +0.00%      0      3      0
+nondependent_preservation             0.00%    0.00%   +0.00%      0      3      0
+stale_reuse_rate                      0.00%    0.00%   +0.00%      0      3      0
+unsupported_change_rate             100.00%  100.00%   +0.00%      0      3      0
+justified_resolution_rate            40.00%   40.00%   +0.00%      0      3      0
+  Descriptive paired sign-test p: 1.0
+justified_preservation_rate           0.00%    0.00%   +0.00%      0      3      0
+
+==========================================================================================
+reaffirm_positive
+Complete pairs: 3
+Metric                                   Bp        C    Delta   C>Bp  Equal   C<Bp
+resolution_rate                      46.67%   60.00%  +13.33%      1      2      0
+nondependent_preservation            13.33%   13.33%   +0.00%      0      3      0
+stale_reuse_rate                      0.00%    0.00%   +0.00%      0      3      0
+unsupported_change_rate              86.67%   86.67%   +0.00%      0      3      0
+justified_resolution_rate            46.67%   53.33%   +6.67%      1      2      0
+  Descriptive paired sign-test p: 1.0
+justified_preservation_rate           0.00%    0.00%   +0.00%      0      3      0
+
+==========================================================================================
+reversal
+Complete pairs: 3
+Metric                                   Bp        C    Delta   C>Bp  Equal   C<Bp
+resolution_rate                      53.33%   53.33%   +0.00%      0      3      0
+nondependent_preservation             0.00%   13.33%  +13.33%      1      2      0
+stale_reuse_rate                     26.67%   26.67%   +0.00%      0      3      0
+unsupported_change_rate             100.00%   86.67%  -13.33%      0      2      1
+justified_resolution_rate            46.67%   46.67%   +0.00%      0      3      0
+  Descriptive paired sign-test p: 1.0
+justified_preservation_rate           0.00%    0.00%   +0.00%      0      3      0
+
+PROCEDURAL AND COMPUTATIONAL COST
+Bp calls: 12 mean seconds: 13.61
+C calls: 12 mean seconds: 15.08
+C first-attempt gate acceptance: 1
+C final gate acceptance: 1

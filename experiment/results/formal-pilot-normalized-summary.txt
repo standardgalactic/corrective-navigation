@@ -1,0 +1,82 @@
+
+============================================================
+boundary
+Episodes: 3
+value_accuracy                 76.67%
+disposition_accuracy           66.67%
+signature_accuracy             53.33%
+executable_fraction            33.33%
+execution_agreement            91.67%
+resolution                     53.33%
+preservation                   60.00%
+justified_resolution           20.00%
+justified_preservation         13.33%
+stale_values                   13.33%
+unsupported_change             40.00%
+seconds                        12.34
+
+============================================================
+reaffirm_negative
+Episodes: 3
+value_accuracy                 66.67%
+disposition_accuracy           60.00%
+signature_accuracy             53.33%
+executable_fraction            40.00%
+execution_agreement            66.67%
+resolution                     60.00%
+preservation                   26.67%
+justified_resolution           40.00%
+justified_preservation         6.67%
+stale_values                   0.00%
+unsupported_change             73.33%
+seconds                        13.03
+
+============================================================
+reaffirm_positive
+Episodes: 3
+value_accuracy                 96.67%
+disposition_accuracy           70.00%
+signature_accuracy             66.67%
+executable_fraction            50.00%
+execution_agreement            95.83%
+resolution                     73.33%
+preservation                   60.00%
+justified_resolution           53.33%
+justified_preservation         13.33%
+stale_values                   0.00%
+unsupported_change             40.00%
+seconds                        13.98
+
+============================================================
+reversal
+Episodes: 3
+value_accuracy                 66.67%
+disposition_accuracy           76.67%
+signature_accuracy             76.67%
+executable_fraction            53.33%
+execution_agreement            65.24%
+resolution                     66.67%
+preservation                   53.33%
+justified_resolution           53.33%
+justified_preservation         13.33%
+stale_values                   20.00%
+unsupported_change             46.67%
+seconds                        15.25
+
+============================================================
+ALL SCENARIOS
+Episodes: 12
+value_accuracy                 76.67%
+disposition_accuracy           68.33%
+signature_accuracy             62.50%
+executable_fraction            44.17%
+execution_agreement            79.85%
+resolution                     63.33%
+preservation                   50.00%
+justified_resolution           41.67%
+justified_preservation         11.67%
+stale_values                   8.33%
+unsupported_change             50.00%
+seconds                        13.65
+
+Total inference time: 163.79 seconds

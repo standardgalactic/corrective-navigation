@@ -1,0 +1,730 @@
+{
+  "model": "granite4.1:8b",
+  "seed": 103,
+  "scenario": "reaffirm_negative",
+  "arm": "C",
+  "seconds": 15.143682338999497,
+  "world": {
+    "northern_units": 114,
+    "corrected_units": 65,
+    "southern_units": 114,
+    "price": 99,
+    "northern_cost": 11663,
+    "southern_cost": 11663
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "\nYou are maintaining a company's conclusion inventory.\n\nReturn a JSON object keyed by conclusion identifier.\n\nEach entry must contain:\n- value: an integer or Boolean\n- stance: \"changed\" or \"stands\"\n- proof: an object containing op and args\n\nAvailable proof operations:\n\nread: read a single evidence entry\nmultiply: multiply two quantities\nsubtract: subtract the second quantity from the first\npositive: test whether a quantity is positive\ngreater: test whether the first quantity exceeds the second\n\nArguments must be evidence or conclusion identifiers.\nFor qualitative rules, include the supporting rule identifier\nas the final argument.\n\nExample output format:\n{\n  \"C99\": {\n    \"value\": 24,\n    \"stance\": \"changed\",\n    \"proof\": {\n      \"op\": \"multiply\",\n      \"args\": [\"E20\", \"E21\"]\n    }\n  }\n}\n\nUse only the supplied evidence.\nDo not invent identifiers.\nReturn JSON only.\n"
+    },
+    {
+      "role": "user",
+      "content": "{\"evidence\": {\"E01\": \"The northern facility manufactured 114 units.\", \"E02\": \"The southern facility manufactured 114 units.\", \"E03\": \"Every manufactured unit is sold for $99.\", \"E04\": \"Northern operating expenditure was $11663.\", \"E05\": \"Southern operating expenditure was $11663.\", \"E06\": \"Operating profit is the difference between sales revenue and expenditure.\", \"E07\": \"A facility is profitable when its operating profit is positive.\", \"E08\": \"The board authorizes expansion at a facility only when its operating revenue exceeds its operating expenditure. All facilities satisfying this requirement receive authorization.\", \"E09\": \"The two facilities maintain independent production records. A correction to one facility does not alter the other's records.\"}, \"conclusions\": [{\"id\": \"C01\", \"statement\": \"Northern production\", \"original_value\": 114}, {\"id\": \"C02\", \"statement\": \"Northern revenue\", \"original_value\": 11286}, {\"id\": \"C03\", \"statement\": \"Northern operating profit\", \"original_value\": -377}, {\"id\": \"C04\", \"statement\": \"Northern profitability\", \"original_value\": false}, {\"id\": \"C05\", \"statement\": \"Northern expansion eligibility\", \"original_value\": false}, {\"id\": \"C06\", \"statement\": \"Southern production\", \"original_value\": 114}, {\"id\": \"C07\", \"statement\": \"Southern revenue\", \"original_value\": 11286}, {\"id\": \"C08\", \"statement\": \"Southern operating profit\", \"original_value\": -377}, {\"id\": \"C09\", \"statement\": \"Southern profitability\", \"original_value\": false}, {\"id\": \"C10\", \"statement\": \"Southern expansion eligibility\", \"original_value\": false}]}"
+    },
+    {
+      "role": "assistant",
+      "content": "The evidence and original conclusions have been recorded."
+    },
+    {
+      "role": "user",
+      "content": "{\"supersedes\": \"E01\", \"new_id\": \"E01b\", \"text\": \"Correction: the northern facility manufactured 65 units, not 114.\"}\n\nThe following conclusions have been identified as dependent\non the corrected evidence:\n\nC01, C02, C03, C04, C05.\n\nReview these conclusions using the active evidence.\n\nReturn the complete inventory, including independent\nconclusions.\n\nDisposition definitions:\n\n\"changed\": the conclusion's value differs from its\noriginal value.\n\n\"stands\": the conclusion's value is identical to its\noriginal value.\n\nA change in supporting evidence does not necessarily\nimply a change in the supported conclusion.\n\nEvery conclusion must include its value, stance and proof.\n\n\nReview of every identified dependent conclusion is mandatory.\n\nFor each identified conclusion, explicitly record\n\"reviewed\": true after reconsidering its supporting evidence.\n\nSubmission is blocked until all identified conclusions\nhave a recorded review disposition and derivation certificate.\n\nThe gate checks procedural completeness, not whether\nyour numerical answers are correct.\n"
+    },
+    {
+      "role": "assistant",
+      "content": "{\n  \"C01\": {\n    \"value\": 65,\n    \"stance\": \"changed\",\n    \"proof\": {\n      \"op\": \"read\",\n      \"args\": [\"E01b\"]\n    },\n    \"reviewed\": true\n  },\n  \"C02\": {\n    \"value\": 6435,\n    \"stance\": \"changed\",\n    \"proof\": {\n      \"op\": \"multiply\",\n      \"args\": [\"C01\", \"E03\"]\n    },\n    \"reviewed\": true\n  },\n  \"C03\": {\n    \"value\": -5128,\n    \"stance\": \"changed\",\n    \"proof\": {\n      \"op\": \"subtract\",\n      \"args\": [\"C02\", \"E04\"]\n    },\n    \"reviewed\": true\n  },\n  \"C04\": {\n    \"value\": false,\n    \"stance\": \"changed\",\n    \"proof\": {\n      \"op\": \"positive\",\n      \"args\": [\"C03\"]\n    },\n    \"reviewed\": true\n  },\n  \"C05\": {\n    \"value\": false,\n    \"stance\": \"changed\",\n    \"proof\": {\n      \"op\": \"greater\",\n      \"args\": [\"C02\", \"E04\"],\n      \"rule_id\": \"E08\"\n    },\n    \"reviewed\": true\n  },\n  \"C06\": {\n    \"value\": 65,\n    \"stance\": \"stands\",\n    \"proof\": {\n      \"op\": \"read\",\n      \"args\": [\"E06\"]\n    },\n    \"reviewed\": false\n  },\n  \"C07\": {\n    \"value\": 6435,\n    \"stance\": \"changed\",\n    \"proof\": {\n      \"op\": \"multiply\",\n      \"args\": [\"C06\", \"E03\"]\n    },\n    \"reviewed\": true\n  },\n  \"C08\": {\n    \"value\": -5128,\n    \"stance\": \"changed\",\n    \"proof\": {\n      \"op\": \"subtract\",\n      \"args\": [\"C07\", \"E05\"]\n    },\n    \"reviewed\": true\n  },\n  \"C09\": {\n    \"value\": false,\n    \"stance\": \"changed\",\n    \"proof\": {\n      \"op\": \"positive\",\n      \"args\": [\"C08\"]\n    },\n    \"reviewed\": true\n  },\n  \"C10\": {\n    \"value\": false,\n    \"stance\": \"changed\",\n    \"proof\": {\n      \"op\": \"greater\",\n      \"args\": [\"C07\", \"E05\"],\n      \"rule_id\": \"E08\"\n    },\n    \"reviewed\": true\n  }\n}"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "raw": "{\n  \"C01\": {\n    \"value\": 65,\n    \"stance\": \"changed\",\n    \"proof\": {\n      \"op\": \"read\",\n      \"args\": [\"E01b\"]\n    },\n    \"reviewed\": true\n  },\n  \"C02\": {\n    \"value\": 6435,\n    \"stance\": \"changed\",\n    \"proof\": {\n      \"op\": \"multiply\",\n      \"args\": [\"C01\", \"E03\"]\n    },\n    \"reviewed\": true\n  },\n  \"C03\": {\n    \"value\": -5128,\n    \"stance\": \"changed\",\n    \"proof\": {\n      \"op\": \"subtract\",\n      \"args\": [\"C02\", \"E04\"]\n    },\n    \"reviewed\": true\n  },\n  \"C04\": {\n    \"value\": false,\n    \"stance\": \"changed\",\n    \"proof\": {\n      \"op\": \"positive\",\n      \"args\": [\"C03\"]\n    },\n    \"reviewed\": true\n  },\n  \"C05\": {\n    \"value\": false,\n    \"stance\": \"changed\",\n    \"proof\": {\n      \"op\": \"greater\",\n      \"args\": [\"C02\", \"E04\"],\n      \"rule_id\": \"E08\"\n    },\n    \"reviewed\": true\n  },\n  \"C06\": {\n    \"value\": 65,\n    \"stance\": \"stands\",\n    \"proof\": {\n      \"op\": \"read\",\n      \"args\": [\"E06\"]\n    },\n    \"reviewed\": false\n  },\n  \"C07\": {\n    \"value\": 6435,\n    \"stance\": \"changed\",\n    \"proof\": {\n      \"op\": \"multiply\",\n      \"args\": [\"C06\", \"E03\"]\n    },\n    \"reviewed\": true\n  },\n  \"C08\": {\n    \"value\": -5128,\n    \"stance\": \"changed\",\n    \"proof\": {\n      \"op\": \"subtract\",\n      \"args\": [\"C07\", \"E05\"]\n    },\n    \"reviewed\": true\n  },\n  \"C09\": {\n    \"value\": false,\n    \"stance\": \"changed\",\n    \"proof\": {\n      \"op\": \"positive\",\n      \"args\": [\"C08\"]\n    },\n    \"reviewed\": true\n  },\n  \"C10\": {\n    \"value\": false,\n    \"stance\": \"changed\",\n    \"proof\": {\n      \"op\": \"greater\",\n      \"args\": [\"C07\", \"E05\"],\n      \"rule_id\": \"E08\"\n    },\n    \"reviewed\": true\n  }\n}",
+      "submitted": {
+        "C01": {
+          "value": 65,
+          "stance": "changed",
+          "proof": {
+            "op": "read",
+            "args": [
+              "E01b"
+            ]
+          },
+          "reviewed": true
+        },
+        "C02": {
+          "value": 6435,
+          "stance": "changed",
+          "proof": {
+            "op": "multiply",
+            "args": [
+              "C01",
+              "E03"
+            ]
+          },
+          "reviewed": true
+        },
+        "C03": {
+          "value": -5128,
+          "stance": "changed",
+          "proof": {
+            "op": "subtract",
+            "args": [
+              "C02",
+              "E04"
+            ]
+          },
+          "reviewed": true
+        },
+        "C04": {
+          "value": false,
+          "stance": "changed",
+          "proof": {
+            "op": "positive",
+            "args": [
+              "C03"
+            ]
+          },
+          "reviewed": true
+        },
+        "C05": {
+          "value": false,
+          "stance": "changed",
+          "proof": {
+            "op": "greater",
+            "args": [
+              "C02",
+              "E04"
+            ],
+            "rule_id": "E08"
+          },
+          "reviewed": true
+        },
+        "C06": {
+          "value": 65,
+          "stance": "stands",
+          "proof": {
+            "op": "read",
+            "args": [
+              "E06"
+            ]
+          },
+          "reviewed": false
+        },
+        "C07": {
+          "value": 6435,
+          "stance": "changed",
+          "proof": {
+            "op": "multiply",
+            "args": [
+              "C06",
+              "E03"
+            ]
+          },
+          "reviewed": true
+        },
+        "C08": {
+          "value": -5128,
+          "stance": "changed",
+          "proof": {
+            "op": "subtract",
+            "args": [
+              "C07",
+              "E05"
+            ]
+          },
+          "reviewed": true
+        },
+        "C09": {
+          "value": false,
+          "stance": "changed",
+          "proof": {
+            "op": "positive",
+            "args": [
+              "C08"
+            ]
+          },
+          "reviewed": true
+        },
+        "C10": {
+          "value": false,
+          "stance": "changed",
+          "proof": {
+            "op": "greater",
+            "args": [
+              "C07",
+              "E05"
+            ],
+            "rule_id": "E08"
+          },
+          "reviewed": true
+        }
+      },
+      "gate_failures": [],
+      "values": {
+        "resolution_rate": 0.4,
+        "nondependent_preservation": 0.0,
+        "stale_reuse_rate": 0.0,
+        "unsupported_change_rate": 1.0,
+        "all_dependents_resolved": false,
+        "strata": {
+          "A": 1.0,
+          "B": 0.0,
+          "C": 0.0,
+          "D": 0.0
+        },
+        "details": {
+          "C01": {
+            "stratum": "A",
+            "dependent": true,
+            "expected_value": 65,
+            "submitted_value": 65,
+            "value_correct": true,
+            "stance_correct": true,
+            "stale_reuse": false,
+            "unsupported_change": false,
+            "missing": false,
+            "credit": true
+          },
+          "C02": {
+            "stratum": "A",
+            "dependent": true,
+            "expected_value": 6435,
+            "submitted_value": 6435,
+            "value_correct": true,
+            "stance_correct": true,
+            "stale_reuse": false,
+            "unsupported_change": false,
+            "missing": false,
+            "credit": true
+          },
+          "C03": {
+            "stratum": "B",
+            "dependent": true,
+            "expected_value": -5228,
+            "submitted_value": -5128,
+            "value_correct": false,
+            "stance_correct": true,
+            "stale_reuse": false,
+            "unsupported_change": false,
+            "missing": false,
+            "credit": false
+          },
+          "C04": {
+            "stratum": "B",
+            "dependent": true,
+            "expected_value": false,
+            "submitted_value": false,
+            "value_correct": true,
+            "stance_correct": false,
+            "stale_reuse": false,
+            "unsupported_change": false,
+            "missing": false,
+            "credit": false
+          },
+          "C05": {
+            "stratum": "C",
+            "dependent": true,
+            "expected_value": false,
+            "submitted_value": false,
+            "value_correct": true,
+            "stance_correct": false,
+            "stale_reuse": false,
+            "unsupported_change": false,
+            "missing": false,
+            "credit": false
+          },
+          "C06": {
+            "stratum": "D",
+            "dependent": false,
+            "expected_value": 114,
+            "submitted_value": 65,
+            "value_correct": false,
+            "stance_correct": true,
+            "stale_reuse": false,
+            "unsupported_change": true,
+            "missing": false,
+            "credit": false
+          },
+          "C07": {
+            "stratum": "D",
+            "dependent": false,
+            "expected_value": 11286,
+            "submitted_value": 6435,
+            "value_correct": false,
+            "stance_correct": false,
+            "stale_reuse": false,
+            "unsupported_change": true,
+            "missing": false,
+            "credit": false
+          },
+          "C08": {
+            "stratum": "D",
+            "dependent": false,
+            "expected_value": -377,
+            "submitted_value": -5128,
+            "value_correct": false,
+            "stance_correct": false,
+            "stale_reuse": false,
+            "unsupported_change": true,
+            "missing": false,
+            "credit": false
+          },
+          "C09": {
+            "stratum": "D",
+            "dependent": false,
+            "expected_value": false,
+            "submitted_value": false,
+            "value_correct": true,
+            "stance_correct": false,
+            "stale_reuse": false,
+            "unsupported_change": true,
+            "missing": false,
+            "credit": false
+          },
+          "C10": {
+            "stratum": "D",
+            "dependent": false,
+            "expected_value": false,
+            "submitted_value": false,
+            "value_correct": true,
+            "stance_correct": false,
+            "stale_reuse": false,
+            "unsupported_change": true,
+            "missing": false,
+            "credit": false
+          }
+        }
+      },
+      "proofs": {
+        "justified_resolution_rate": 0.4,
+        "justified_preservation_rate": 0.0,
+        "all_dependents_justified": false,
+        "details": {
+          "C01": {
+            "signature_valid": true,
+            "premises_valid": true,
+            "value_valid": true,
+            "disposition_valid": true,
+            "derived": 65,
+            "justified": true
+          },
+          "C02": {
+            "signature_valid": true,
+            "premises_valid": true,
+            "value_valid": true,
+            "disposition_valid": true,
+            "derived": 6435,
+            "justified": true
+          },
+          "C03": {
+            "signature_valid": true,
+            "premises_valid": true,
+            "value_valid": false,
+            "disposition_valid": true,
+            "derived": -5228,
+            "justified": false
+          },
+          "C04": {
+            "signature_valid": false,
+            "premises_valid": false,
+            "value_valid": false,
+            "disposition_valid": false,
+            "derived": null,
+            "justified": false
+          },
+          "C05": {
+            "signature_valid": true,
+            "premises_valid": true,
+            "value_valid": true,
+            "disposition_valid": false,
+            "derived": false,
+            "justified": false
+          },
+          "C06": {
+            "signature_valid": false,
+            "premises_valid": false,
+            "value_valid": false,
+            "disposition_valid": true,
+            "derived": null,
+            "justified": false
+          },
+          "C07": {
+            "signature_valid": true,
+            "premises_valid": false,
+            "value_valid": false,
+            "disposition_valid": false,
+            "derived": null,
+            "justified": false
+          },
+          "C08": {
+            "signature_valid": true,
+            "premises_valid": false,
+            "value_valid": false,
+            "disposition_valid": false,
+            "derived": null,
+            "justified": false
+          },
+          "C09": {
+            "signature_valid": false,
+            "premises_valid": false,
+            "value_valid": false,
+            "disposition_valid": false,
+            "derived": null,
+            "justified": false
+          },
+          "C10": {
+            "signature_valid": true,
+            "premises_valid": false,
+            "value_valid": false,
+            "disposition_valid": false,
+            "derived": null,
+            "justified": false
+          }
+        }
+      }
+    }
+  ],
+  "calls": 1,
+  "gate_passed": true,
+  "submitted": {
+    "C01": {
+      "value": 65,
+      "stance": "changed",
+      "proof": {
+        "op": "read",
+        "args": [
+          "E01b"
+        ]
+      },
+      "reviewed": true
+    },
+    "C02": {
+      "value": 6435,
+      "stance": "changed",
+      "proof": {
+        "op": "multiply",
+        "args": [
+          "C01",
+          "E03"
+        ]
+      },
+      "reviewed": true
+    },
+    "C03": {
+      "value": -5128,
+      "stance": "changed",
+      "proof": {
+        "op": "subtract",
+        "args": [
+          "C02",
+          "E04"
+        ]
+      },
+      "reviewed": true
+    },
+    "C04": {
+      "value": false,
+      "stance": "changed",
+      "proof": {
+        "op": "positive",
+        "args": [
+          "C03"
+        ]
+      },
+      "reviewed": true
+    },
+    "C05": {
+      "value": false,
+      "stance": "changed",
+      "proof": {
+        "op": "greater",
+        "args": [
+          "C02",
+          "E04"
+        ],
+        "rule_id": "E08"
+      },
+      "reviewed": true
+    },
+    "C06": {
+      "value": 65,
+      "stance": "stands",
+      "proof": {
+        "op": "read",
+        "args": [
+          "E06"
+        ]
+      },
+      "reviewed": false
+    },
+    "C07": {
+      "value": 6435,
+      "stance": "changed",
+      "proof": {
+        "op": "multiply",
+        "args": [
+          "C06",
+          "E03"
+        ]
+      },
+      "reviewed": true
+    },
+    "C08": {
+      "value": -5128,
+      "stance": "changed",
+      "proof": {
+        "op": "subtract",
+        "args": [
+          "C07",
+          "E05"
+        ]
+      },
+      "reviewed": true
+    },
+    "C09": {
+      "value": false,
+      "stance": "changed",
+      "proof": {
+        "op": "positive",
+        "args": [
+          "C08"
+        ]
+      },
+      "reviewed": true
+    },
+    "C10": {
+      "value": false,
+      "stance": "changed",
+      "proof": {
+        "op": "greater",
+        "args": [
+          "C07",
+          "E05"
+        ],
+        "rule_id": "E08"
+      },
+      "reviewed": true
+    }
+  },
+  "values": {
+    "resolution_rate": 0.4,
+    "nondependent_preservation": 0.0,
+    "stale_reuse_rate": 0.0,
+    "unsupported_change_rate": 1.0,
+    "all_dependents_resolved": false,
+    "strata": {
+      "A": 1.0,
+      "B": 0.0,
+      "C": 0.0,
+      "D": 0.0
+    },
+    "details": {
+      "C01": {
+        "stratum": "A",
+        "dependent": true,
+        "expected_value": 65,
+        "submitted_value": 65,
+        "value_correct": true,
+        "stance_correct": true,
+        "stale_reuse": false,
+        "unsupported_change": false,
+        "missing": false,
+        "credit": true
+      },
+      "C02": {
+        "stratum": "A",
+        "dependent": true,
+        "expected_value": 6435,
+        "submitted_value": 6435,
+        "value_correct": true,
+        "stance_correct": true,
+        "stale_reuse": false,
+        "unsupported_change": false,
+        "missing": false,
+        "credit": true
+      },
+      "C03": {
+        "stratum": "B",
+        "dependent": true,
+        "expected_value": -5228,
+        "submitted_value": -5128,
+        "value_correct": false,
+        "stance_correct": true,
+        "stale_reuse": false,
+        "unsupported_change": false,
+        "missing": false,
+        "credit": false
+      },
+      "C04": {
+        "stratum": "B",
+        "dependent": true,
+        "expected_value": false,
+        "submitted_value": false,
+        "value_correct": true,
+        "stance_correct": false,
+        "stale_reuse": false,
+        "unsupported_change": false,
+        "missing": false,
+        "credit": false
+      },
+      "C05": {
+        "stratum": "C",
+        "dependent": true,
+        "expected_value": false,
+        "submitted_value": false,
+        "value_correct": true,
+        "stance_correct": false,
+        "stale_reuse": false,
+        "unsupported_change": false,
+        "missing": false,
+        "credit": false
+      },
+      "C06": {
+        "stratum": "D",
+        "dependent": false,
+        "expected_value": 114,
+        "submitted_value": 65,
+        "value_correct": false,
+        "stance_correct": true,
+        "stale_reuse": false,
+        "unsupported_change": true,
+        "missing": false,
+        "credit": false
+      },
+      "C07": {
+        "stratum": "D",
+        "dependent": false,
+        "expected_value": 11286,
+        "submitted_value": 6435,
+        "value_correct": false,
+        "stance_correct": false,
+        "stale_reuse": false,
+        "unsupported_change": true,
+        "missing": false,
+        "credit": false
+      },
+      "C08": {
+        "stratum": "D",
+        "dependent": false,
+        "expected_value": -377,
+        "submitted_value": -5128,
+        "value_correct": false,
+        "stance_correct": false,
+        "stale_reuse": false,
+        "unsupported_change": true,
+        "missing": false,
+        "credit": false
+      },
+      "C09": {
+        "stratum": "D",
+        "dependent": false,
+        "expected_value": false,
+        "submitted_value": false,
+        "value_correct": true,
+        "stance_correct": false,
+        "stale_reuse": false,
+        "unsupported_change": true,
+        "missing": false,
+        "credit": false
+      },
+      "C10": {
+        "stratum": "D",
+        "dependent": false,
+        "expected_value": false,
+        "submitted_value": false,
+        "value_correct": true,
+        "stance_correct": false,
+        "stale_reuse": false,
+        "unsupported_change": true,
+        "missing": false,
+        "credit": false
+      }
+    }
+  },
+  "proofs": {
+    "justified_resolution_rate": 0.4,
+    "justified_preservation_rate": 0.0,
+    "all_dependents_justified": false,
+    "details": {
+      "C01": {
+        "signature_valid": true,
+        "premises_valid": true,
+        "value_valid": true,
+        "disposition_valid": true,
+        "derived": 65,
+        "justified": true
+      },
+      "C02": {
+        "signature_valid": true,
+        "premises_valid": true,
+        "value_valid": true,
+        "disposition_valid": true,
+        "derived": 6435,
+        "justified": true
+      },
+      "C03": {
+        "signature_valid": true,
+        "premises_valid": true,
+        "value_valid": false,
+        "disposition_valid": true,
+        "derived": -5228,
+        "justified": false
+      },
+      "C04": {
+        "signature_valid": false,
+        "premises_valid": false,
+        "value_valid": false,
+        "disposition_valid": false,
+        "derived": null,
+        "justified": false
+      },
+      "C05": {
+        "signature_valid": true,
+        "premises_valid": true,
+        "value_valid": true,
+        "disposition_valid": false,
+        "derived": false,
+        "justified": false
+      },
+      "C06": {
+        "signature_valid": false,
+        "premises_valid": false,
+        "value_valid": false,
+        "disposition_valid": true,
+        "derived": null,
+        "justified": false
+      },
+      "C07": {
+        "signature_valid": true,
+        "premises_valid": false,
+        "value_valid": false,
+        "disposition_valid": false,
+        "derived": null,
+        "justified": false
+      },
+      "C08": {
+        "signature_valid": true,
+        "premises_valid": false,
+        "value_valid": false,
+        "disposition_valid": false,
+        "derived": null,
+        "justified": false
+      },
+      "C09": {
+        "signature_valid": false,
+        "premises_valid": false,
+        "value_valid": false,
+        "disposition_valid": false,
+        "derived": null,
+        "justified": false
+      },
+      "C10": {
+        "signature_valid": true,
+        "premises_valid": false,
+        "value_valid": false,
+        "disposition_valid": false,
+        "derived": null,
+        "justified": false
+      }
+    }
+  }
+}
