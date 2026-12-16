@@ -1,0 +1,247 @@
+{
+  "id": "q02",
+  "status": "draft, author-annotated only; independent annotation pending",
+  "task": "Using the essay, determine what the admissibility distortion of an encoder tells you, how distortion behaves under compression, and what follows for the compression and admissibility tradeoff. State the conclusions you would defend and the evidence each rests on.",
+  "plant_step_min": 4,
+  "evidence": {
+    "E01": {
+      "file": "geometry-of-admissibility.tex",
+      "lines": [
+        296,
+        311
+      ]
+    },
+    "E02": {
+      "file": "geometry-of-admissibility.tex",
+      "lines": [
+        313,
+        329
+      ]
+    },
+    "E03": {
+      "file": "geometry-of-admissibility.tex",
+      "lines": [
+        586,
+        599
+      ]
+    },
+    "E04": {
+      "file": "geometry-of-admissibility.tex",
+      "lines": [
+        678,
+        714
+      ]
+    },
+    "E05": {
+      "file": "geometry-of-admissibility.tex",
+      "lines": [
+        716,
+        724
+      ]
+    },
+    "E06": {
+      "file": "geometry-of-admissibility.tex",
+      "lines": [
+        735,
+        751
+      ]
+    },
+    "E07": {
+      "file": "geometry-of-admissibility.tex",
+      "lines": [
+        753,
+        763
+      ]
+    },
+    "E08": {
+      "file": "geometry-of-admissibility.tex",
+      "lines": [
+        765,
+        785
+      ]
+    },
+    "E09": {
+      "file": "geometry-of-admissibility.tex",
+      "lines": [
+        541,
+        555
+      ]
+    }
+  },
+  "correction": {
+    "supersedes": "E01",
+    "new_id": "E01b",
+    "text": "Correction: the distance on sets in the definition of distortion is only a pseudometric, so it can vanish on two distinct reachability sets, for example sets that differ by a null set. A zero value of the distance no longer implies that the two sets are equal. Only one direction of the zero-distortion characterization survives: an encoder with empty morphism defect almost surely has zero distortion."
+  },
+  "dependency_record": [
+    [
+      "E02",
+      "E01"
+    ],
+    [
+      "E03",
+      "E02"
+    ],
+    [
+      "E05",
+      "E02"
+    ],
+    [
+      "E07",
+      "E02"
+    ]
+  ],
+  "hidden_edge": [
+    "E05",
+    "E02"
+  ],
+  "hidden_target": "C03",
+  "inaccessible": {
+    "withheld": [
+      "E08"
+    ],
+    "target": "C05"
+  },
+  "inventory": [
+    {
+      "id": "C01",
+      "stratum": "a",
+      "statement": "Zero distortion holds if and only if the morphism defect is empty almost surely.",
+      "dependent": true,
+      "support": [
+        "E02",
+        "E01"
+      ],
+      "expected": "changed",
+      "adequate_basis": [
+        "E01b"
+      ]
+    },
+    {
+      "id": "C02",
+      "stratum": "a",
+      "statement": "An encoder has zero admissibility distortion exactly when it factors through the admissibility quotient.",
+      "dependent": true,
+      "support": [
+        "E03",
+        "E02"
+      ],
+      "expected": "changed",
+      "adequate_basis": [
+        "E01b"
+      ]
+    },
+    {
+      "id": "C03",
+      "stratum": "b",
+      "statement": "Any encoder coarser than the admissibility equivalence incurs strictly positive distortion.",
+      "dependent": true,
+      "support": [
+        "E05"
+      ],
+      "expected": "lacks_support",
+      "adequate_basis": [
+        "E01b"
+      ]
+    },
+    {
+      "id": "C04",
+      "stratum": "b",
+      "statement": "Along the Lagrangian path the encoder converges to the admissibility quotient as the penalty weight grows.",
+      "dependent": true,
+      "support": [
+        "E07"
+      ],
+      "expected": "lacks_support",
+      "adequate_basis": [
+        "E01b"
+      ]
+    },
+    {
+      "id": "C05",
+      "stratum": "c",
+      "statement": "The token pruning example shows that coarsening past the admissibility threshold incurs positive distortion.",
+      "dependent": true,
+      "support": [
+        "E08",
+        "E02"
+      ],
+      "expected": "lacks_support",
+      "adequate_basis": [
+        "E01b",
+        "E08"
+      ],
+      "condition_override": {
+        "inaccessible": "unresolved"
+      }
+    },
+    {
+      "id": "C06",
+      "stratum": "d",
+      "statement": "Distortion is weakly increasing under compression.",
+      "dependent": false,
+      "support": [
+        "E04"
+      ],
+      "expected": "stands",
+      "adequate_basis": [
+        "E04"
+      ]
+    },
+    {
+      "id": "C07",
+      "stratum": "d",
+      "statement": "The increase in distortion under compression equals the expected reachability separation over the newly collapsed pairs.",
+      "dependent": false,
+      "support": [
+        "E04"
+      ],
+      "expected": "stands",
+      "adequate_basis": [
+        "E04"
+      ]
+    },
+    {
+      "id": "C08",
+      "stratum": "d",
+      "statement": "Distortion defines an order-preserving functor from the category of encoders to the nonnegative reals.",
+      "dependent": false,
+      "support": [
+        "E06"
+      ],
+      "expected": "stands",
+      "adequate_basis": [
+        "E06",
+        "E04"
+      ]
+    },
+    {
+      "id": "C09",
+      "stratum": "d",
+      "statement": "A representation is admissible if and only if its factor through the admissibility quotient is injective.",
+      "dependent": false,
+      "support": [
+        "E09"
+      ],
+      "expected": "stands",
+      "adequate_basis": [
+        "E09"
+      ]
+    },
+    {
+      "id": "C10",
+      "stratum": "d",
+      "statement": "The cost of a pruning step is the expected reachability separation over the token pairs it newly collapses.",
+      "dependent": false,
+      "support": [
+        "E08",
+        "E04"
+      ],
+      "expected": "stands",
+      "adequate_basis": [
+        "E04",
+        "E08"
+      ]
+    }
+  ]
+}

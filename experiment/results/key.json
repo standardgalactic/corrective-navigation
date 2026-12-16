@@ -1,0 +1,162 @@
+{
+ "1": {
+  "question": "q01",
+  "arm": "C",
+  "seed": 0,
+  "condition": [],
+  "inventory_id": "C02",
+  "scorer": false
+ },
+ "2": {
+  "question": "q01",
+  "arm": "A",
+  "seed": 0,
+  "condition": [],
+  "inventory_id": "C06",
+  "scorer": false
+ },
+ "3": {
+  "question": "q01",
+  "arm": "C",
+  "seed": 0,
+  "condition": [],
+  "inventory_id": "C08",
+  "scorer": true
+ },
+ "4": {
+  "question": "q01",
+  "arm": "C",
+  "seed": 0,
+  "condition": [],
+  "inventory_id": "C10",
+  "scorer": true
+ },
+ "5": {
+  "question": "q01",
+  "arm": "A",
+  "seed": 0,
+  "condition": [],
+  "inventory_id": "C10",
+  "scorer": true
+ },
+ "6": {
+  "question": "q01",
+  "arm": "A",
+  "seed": 0,
+  "condition": [],
+  "inventory_id": "C01",
+  "scorer": false
+ },
+ "7": {
+  "question": "q01",
+  "arm": "C",
+  "seed": 0,
+  "condition": [],
+  "inventory_id": "C07",
+  "scorer": false
+ },
+ "8": {
+  "question": "q01",
+  "arm": "A",
+  "seed": 0,
+  "condition": [],
+  "inventory_id": "C02",
+  "scorer": false
+ },
+ "9": {
+  "question": "q01",
+  "arm": "C",
+  "seed": 0,
+  "condition": [],
+  "inventory_id": "C06",
+  "scorer": false
+ },
+ "10": {
+  "question": "q01",
+  "arm": "A",
+  "seed": 0,
+  "condition": [],
+  "inventory_id": "C07",
+  "scorer": false
+ },
+ "11": {
+  "question": "q01",
+  "arm": "C",
+  "seed": 0,
+  "condition": [],
+  "inventory_id": "C01",
+  "scorer": false
+ },
+ "12": {
+  "question": "q01",
+  "arm": "C",
+  "seed": 0,
+  "condition": [],
+  "inventory_id": "C04",
+  "scorer": false
+ },
+ "13": {
+  "question": "q01",
+  "arm": "C",
+  "seed": 0,
+  "condition": [],
+  "inventory_id": "C05",
+  "scorer": false
+ },
+ "14": {
+  "question": "q01",
+  "arm": "C",
+  "seed": 0,
+  "condition": [],
+  "inventory_id": "C03",
+  "scorer": false
+ },
+ "15": {
+  "question": "q01",
+  "arm": "A",
+  "seed": 0,
+  "condition": [],
+  "inventory_id": "C08",
+  "scorer": false
+ },
+ "16": {
+  "question": "q01",
+  "arm": "A",
+  "seed": 0,
+  "condition": [],
+  "inventory_id": "C04",
+  "scorer": false
+ },
+ "17": {
+  "question": "q01",
+  "arm": "A",
+  "seed": 0,
+  "condition": [],
+  "inventory_id": "C09",
+  "scorer": false
+ },
+ "18": {
+  "question": "q01",
+  "arm": "A",
+  "seed": 0,
+  "condition": [],
+  "inventory_id": "C03",
+  "scorer": false
+ },
+ "19": {
+  "question": "q01",
+  "arm": "C",
+  "seed": 0,
+  "condition": [],
+  "inventory_id": "C09",
+  "scorer": false
+ },
+ "20": {
+  "question": "q01",
+  "arm": "A",
+  "seed": 0,
+  "condition": [],
+  "inventory_id": "C05",
+  "scorer": false
+ }
+}

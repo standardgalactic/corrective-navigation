@@ -1,0 +1,10 @@
+{
+  "slice_id": "slice-0",
+  "source_repo": "standardgalactic/memnet",
+  "files": {
+    "admissibility-distortion.tex": "238af14e3e46c303c1eccb2031c278b9f4ab59c91368770cd28b6d1d7eeb900b",
+    "epistemic-immutability.tex": "b71108c170fcec302fc8b27cb64f25479dbc67f39d61d04358fe0d2fabf5eeff",
+    "geometry-of-admissibility.tex": "ad1ee3d97c3f57cbafb82378d95bc35c232e1647cf9749067f917df5ca9c743b"
+  },
+  "note": "Frozen before any run. Hash recorded here. No document is added or removed after the first run."
+}

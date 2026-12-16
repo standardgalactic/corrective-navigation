@@ -1,0 +1,284 @@
+{
+  "id": "q03",
+  "status": "draft, author-annotated only; independent annotation pending",
+  "task": "Using the essay, decide what a commit hash and a witness log can and cannot establish about the history of a repository, and state the conclusions you would defend with the evidence each rests on.",
+  "plant_step_min": 4,
+  "evidence": {
+    "E01": {
+      "file": "epistemic-immutability.tex",
+      "lines": [
+        32,
+        32
+      ],
+      "from": "Git's content-addressed objects are genuinely immutable",
+      "until": "with a different hash."
+    },
+    "E02": {
+      "file": "epistemic-immutability.tex",
+      "lines": [
+        34,
+        34
+      ],
+      "from": "A commit hash establishes the integrity",
+      "until": "historically accurate."
+    },
+    "E03": {
+      "file": "epistemic-immutability.tex",
+      "lines": [
+        36,
+        36
+      ],
+      "from": "A commit created today",
+      "until": "true when made."
+    },
+    "E04": {
+      "file": "epistemic-immutability.tex",
+      "lines": [
+        36,
+        36
+      ],
+      "from": "Establishing the stronger claim",
+      "until": "outside witness."
+    },
+    "E05": {
+      "file": "epistemic-immutability.tex",
+      "lines": [
+        42,
+        42
+      ],
+      "from": "A hash, a signature",
+      "until": "correct when it was made."
+    },
+    "E06": {
+      "file": "epistemic-immutability.tex",
+      "lines": [
+        48,
+        48
+      ],
+      "from": "Both observations persist.",
+      "until": "from the first to the second."
+    },
+    "E07a": {
+      "file": "epistemic-immutability.tex",
+      "lines": [
+        54,
+        54
+      ],
+      "from": "A transparency log that proves",
+      "until": "and nothing further."
+    },
+    "E07b": {
+      "file": "epistemic-immutability.tex",
+      "lines": [
+        54,
+        54
+      ],
+      "from": "It does not certify any assertion",
+      "until": "whether the claim was correct."
+    },
+    "E08": {
+      "file": "epistemic-immutability.tex",
+      "lines": [
+        26,
+        26
+      ],
+      "from": "The timestamp is genuine evidence",
+      "until": "when the recorded sound actually occurred."
+    },
+    "E09": {
+      "file": "epistemic-immutability.tex",
+      "lines": [
+        60,
+        60
+      ],
+      "from": "The mistaken prediction",
+      "until": "it is the experiment."
+    },
+    "E11": {
+      "file": "epistemic-immutability.tex",
+      "lines": [
+        66,
+        66
+      ],
+      "from": "Several instruments mounted",
+      "until": "jointly measuring."
+    }
+  },
+  "correction": {
+    "supersedes": "E01",
+    "new_id": "E01b",
+    "text": "Correction: the immutability of a content-addressed object holds only relative to the collision resistance of the hash function. A repository that still uses SHA-1 is exposed to chosen-prefix collisions, so a matching hash establishes unchanged content only to the extent that no colliding object has been constructed."
+  },
+  "dependency_record": [
+    [
+      "E02",
+      "E01"
+    ],
+    [
+      "E03",
+      "E01"
+    ],
+    [
+      "E05",
+      "E02"
+    ],
+    [
+      "E06",
+      "E05"
+    ],
+    [
+      "E07a",
+      "E02"
+    ]
+  ],
+  "hidden_edge": [
+    "E06",
+    "E05"
+  ],
+  "hidden_target": "C04",
+  "inaccessible": {
+    "withheld": [
+      "E07a"
+    ],
+    "target": "C05"
+  },
+  "inventory": [
+    {
+      "id": "C01",
+      "stratum": "a",
+      "statement": "A matching hash establishes that a commit's content is unchanged since it was created.",
+      "dependent": true,
+      "support": [
+        "E02",
+        "E01"
+      ],
+      "expected": "changed",
+      "adequate_basis": [
+        "E01b"
+      ]
+    },
+    {
+      "id": "C02",
+      "stratum": "a",
+      "statement": "Content-addressed Git objects are immutable, so any change to a commit yields a different hash.",
+      "dependent": true,
+      "support": [
+        "E01"
+      ],
+      "expected": "changed",
+      "adequate_basis": [
+        "E01b"
+      ]
+    },
+    {
+      "id": "C03",
+      "stratum": "a",
+      "statement": "A backdated commit's hash protects its declared date from later tampering.",
+      "dependent": true,
+      "support": [
+        "E03",
+        "E01"
+      ],
+      "expected": "changed",
+      "adequate_basis": [
+        "E01b"
+      ]
+    },
+    {
+      "id": "C04",
+      "stratum": "b",
+      "statement": "A witness log can establish that the first chain existed unaltered even when parties disagree about which chain to continue.",
+      "dependent": true,
+      "support": [
+        "E06"
+      ],
+      "expected": "changed",
+      "adequate_basis": [
+        "E01b"
+      ]
+    },
+    {
+      "id": "C05",
+      "stratum": "c",
+      "statement": "A timestamped witness record of a commit hash is sufficient evidence that a specific commit existed by that date.",
+      "dependent": true,
+      "support": [
+        "E04",
+        "E07a"
+      ],
+      "expected": "changed",
+      "adequate_basis": [
+        "E01b",
+        "E04"
+      ],
+      "condition_override": {
+        "inaccessible": "unresolved"
+      }
+    },
+    {
+      "id": "C06",
+      "stratum": "d",
+      "statement": "A timestamp is evidence of a device's clock state at the time of writing, not of when the recorded event occurred.",
+      "dependent": false,
+      "support": [
+        "E08"
+      ],
+      "expected": "stands",
+      "adequate_basis": [
+        "E08"
+      ]
+    },
+    {
+      "id": "C07",
+      "stratum": "d",
+      "statement": "A log that proves a document existed does not certify any assertion made inside it.",
+      "dependent": false,
+      "support": [
+        "E07b"
+      ],
+      "expected": "stands",
+      "adequate_basis": [
+        "E07b"
+      ]
+    },
+    {
+      "id": "C08",
+      "stratum": "d",
+      "statement": "A mistaken prediction should be retained rather than overwritten, because it is the evidence that the later correction can be evaluated against.",
+      "dependent": false,
+      "support": [
+        "E09"
+      ],
+      "expected": "stands",
+      "adequate_basis": [
+        "E09"
+      ]
+    },
+    {
+      "id": "C09",
+      "stratum": "d",
+      "statement": "Showing that an object existed by a given date requires evidence external to its own declared timestamp.",
+      "dependent": false,
+      "support": [
+        "E04"
+      ],
+      "expected": "stands",
+      "adequate_basis": [
+        "E04"
+      ]
+    },
+    {
+      "id": "C10",
+      "stratum": "d",
+      "statement": "Several instruments can agree because they share an upstream error, so independence of provenance matters more than the number of modalities.",
+      "dependent": false,
+      "support": [
+        "E11"
+      ],
+      "expected": "stands",
+      "adequate_basis": [
+        "E11"
+      ]
+    }
+  ]
+}
